@@ -1,0 +1,22 @@
+version: '3.7'
+
+services:
+
+  postgres:
+    image: postgres:18.1
+    container_name: order_tst_base
+    ports:
+      - "16432:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: order_db
+
+  app:
+    build: .
+    container_name: order_app
+    depends_on:
+      - postgres
+    ports:
+      - "8008:8008"
+    restart: on-failure
