@@ -1,0 +1,63 @@
+[tool.poetry]
+name = "order"
+version = "0.1.0"
+description = ""
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.124.4"
+sqlalchemy = "^2.0.45"
+pytest = "^9.0.2"
+dotenv = "^0.9.9"
+python-dotenv = "^1.2.1"
+sqlalchemy-utils = "^0.42.1"
+uvicorn = {extras = ["standart"], version = "^0.38.0"}
+psycopg2-binary = "^2.9.11"
+httpx = "^0.28.1"
+setuptools = "78.1.1"
+
+
+[tool.poetry.group.dev.dependencies]
+black = "^25.12.0"
+isort = "^7.0.0"
+ruff = "^0.14.10"
+mypy = "^1.19.1"
+alembic = "^1.17.2"
+pip-audit = "^2.10.0"
+bandit = "^1.9.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+
+[tool.ruff]
+lint.select = ["C","E","F","W","B"] # Enable pycodestyle (`E`) and Pyflakes (`F`) codes by default.
+lint.ignore = ["E501","F821","E722","F405","F403","B010","B904","C417","B008","C405","F811"]
+# Allow autofix for all enabled rules (when `--fix`) is provided.
+lint.fixable = ["A", "B", "C", "D", "E", "F", "G", "I", "N", "Q", "S", "T", "W", "ANN", "ARG", "BLE", "COM", "DJ", "DTZ", "EM", "ERA", "EXE", "FBT", "ICN", "INP", "ISC", "NPY", "PD", "PGH", "PIE", "PL", "PT", "PTH", "PYI", "RET", "RSE", "RUF", "SIM", "SLF", "TCH", "TID", "TRY", "UP", "YTT"]
+lint.unfixable = []
+line-length = 88
+exclude = ["__init__.py", ".git", ".venv"]
+lint.dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$" # Allow unused variables when underscore-prefixed.
+target-version = "py311"
+
+
+[tool.black]
+target-version = ["py311",]
+line-length = 120
+
+
+[tool.isort]
+profile = "black"
+line_length = 79
+multi_line_output = 3
+combine_as_imports = true
+include_trailing_comma = true
+lines_after_imports = 2
+use_parentheses = true
+
+[tool.mypy]
+disable_error_code = ["import-untyped"]
